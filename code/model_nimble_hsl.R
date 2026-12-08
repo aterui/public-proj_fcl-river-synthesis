@@ -83,8 +83,8 @@ m1 <- nimble::nimbleCode({
     ## - R:K2, fixed slope
     a0[j] ~ dnorm(a0_hat[j], tau = tau_w[j])
     a0_hat[j] <- 
-      sum(b[H[j], 1:R] * X2[j, 1:R]) + 
-      sum(b_prime[1:(K2 - R)] * X2[j, (R + 1):K2])
+      sum(b[H[j], 1:R] * X2[W[j], 1:R]) + 
+      sum(b_prime[1:(K2 - R)] * X2[W[j], (R + 1):K2])
     
     ## - "scl_w[j]" scaled weight
     ## - "Ratio[j]" is the distance ratio to randomly-generated sites

@@ -55,7 +55,7 @@ m0 <- nimble::nimbleCode({
     
     ## - watershed regression
     a0[j] ~ dnorm(a0_hat[j], tau = tau_w[j])
-    a0_hat[j] <- sum(b[1:K2] * X2[j, 1:K2]) + r[H[j]]
+    a0_hat[j] <- sum(b[1:K2] * X2[W[j], 1:K2]) + r[H[j]]
     eps[j] <- a0_hat[j] - a0[j]
     
     ## - "scl_w[j]" scaled weight

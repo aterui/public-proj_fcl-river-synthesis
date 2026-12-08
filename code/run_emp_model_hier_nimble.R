@@ -82,6 +82,7 @@ list_const_wsd <-
        list(
          X2 = X2,
          K2 = ncol(X2),
+         W = g,
          H = ecor,
          Nh = n_distinct(ecor),
          Ratio = d_ratio,
