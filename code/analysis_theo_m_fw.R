@@ -237,7 +237,7 @@ handlers(global = TRUE)
 
 tic(msg = "fcl line-art run")
 
-df_y <- 
+df_fcl_line <- 
   with_progress({
     
     p <- progressor(steps = nrow(df_line))
@@ -301,11 +301,14 @@ df_y <-
               p()
               
               ## output
-              dplyr::tibble(
-                fcl = y,
-                s_alpha = sum(attr(y, "p_hat")),
-                s_gamma = sum(attr(y, "p_hat") > 0)
-              )
+              df_line[i, ] %>% 
+                bind_cols(
+                  dplyr::tibble(
+                    fcl = y,
+                    s_alpha = sum(attr(y, "p_hat")),
+                    s_gamma = sum(attr(y, "p_hat") > 0)
+                  )
+                )
             } # foreach
     
   }) # with_progress
@@ -317,7 +320,4 @@ plan(sequential)
 gc()
 
 ## EXPORT
-df_fcl_line <- df_line %>% 
-  bind_cols(df_y)
-
 saveRDS(df_fcl_line, file = "data_fmt/sim_fcl_m_line.rds")
