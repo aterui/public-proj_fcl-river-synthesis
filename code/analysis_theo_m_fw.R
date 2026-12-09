@@ -225,7 +225,6 @@ gc()
 ## EXPORT
 df_fcl_heat <- df_heat %>% 
   bind_cols(df_y)
-
 saveRDS(df_fcl_heat, file = "data_fmt/sim_fcl_m_heat.rds")
 
 # line art ----------------------------------------------------------------
