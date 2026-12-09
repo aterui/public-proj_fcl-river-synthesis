@@ -138,7 +138,7 @@ df_line <-
 # heatmap -----------------------------------------------------------------
 
 ## RUN
-n_workers <- floor(0.8 * detectCores())
+n_workers <- floor(0.7 * detectCores())
 plan(multisession, workers = n_workers)
 handlers(global = TRUE)
 
@@ -146,9 +146,9 @@ tic(msg = "fcl heatmap run")
 
 df_fcl_heat <- 
   with_progress({
-    
+
     p <- progressor(steps = nrow(df_heat))
-    
+
     foreach(i = seq_len(nrow(df_heat)),
             .combine = bind_rows,
             .options.future = list(
@@ -208,7 +208,7 @@ df_fcl_heat <-
               
               ## output
               df_heat[i, ] %>% 
-                bind_cols(
+                dplyr::bind_cols(
                   dplyr::tibble(
                     fcl = y,
                     s_alpha = sum(attr(y, "p_hat")),
@@ -216,7 +216,7 @@ df_fcl_heat <-
                   )
                 )
             } # foreach
-    
+
   }) # with_progress
 
 toc()
@@ -301,7 +301,7 @@ df_fcl_line <-
               p()
               
               ## output
-              df_line[i, ] %>% 
+              dplyr::df_line[i, ] %>% 
                 bind_cols(
                   dplyr::tibble(
                     fcl = y,
