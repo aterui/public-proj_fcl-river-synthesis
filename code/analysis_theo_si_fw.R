@@ -94,7 +94,7 @@ handlers(global = TRUE)
 
 tic(msg = "fcl heatmap run")
 
-df_y <- 
+df_fcl <- 
   with_progress({
     
     p <- progressor(steps = nrow(df_parms))
@@ -183,11 +183,14 @@ df_y <-
               p()
               
               ## output
-              dplyr::tibble(fcl = y,
-                            s_alpha = sum(attr(y, "p_hat")),
-                            s_gamma = sum(attr(y, "p_hat") > 0),
-                            nt = nt,
-                            converge = zo)
+              df_parms[i, ] %>% 
+                dplyr::bind_cols(
+                  dplyr::tibble(fcl = y,
+                                s_alpha = sum(attr(y, "p_hat")),
+                                s_gamma = sum(attr(y, "p_hat") > 0),
+                                nt = nt,
+                                converge = zo)
+                )
             } #foreach
     
   }) #with_progress
@@ -199,8 +202,5 @@ plan(sequential)
 gc()
 
 # export ------------------------------------------------------------------
-
-df_fcl <- df_parms %>% 
-  bind_cols(df_y)
 
 saveRDS(df_fcl, file = "data_fmt/sim_fcl_si.rds")
