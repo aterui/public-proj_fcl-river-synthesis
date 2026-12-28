@@ -8,6 +8,8 @@ README
 **Authors**: Terui A, Shibasaki S, Pomeranz JPF, Ibrahim M, Isaac E,
 LaRoque A, Yamazaki D, Finlay JC
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25550265.svg)](https://doi.org/10.5281/zenodo.25550265)
+
 # Analysis Flow
 
 ## Theoretical Analysis
